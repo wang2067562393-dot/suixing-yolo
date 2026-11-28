@@ -1,0 +1,172 @@
+.page {
+  padding-bottom: 40rpx;
+}
+
+/* ---------------- 取景区 ---------------- */
+.camera-wrap {
+  position: relative;
+  width: 100%;
+  height: 560rpx;
+  background: #0f172a;
+}
+
+.camera {
+  width: 100%;
+  height: 100%;
+}
+
+/* 取景辅助框：用 cover-view，普通 view 无法覆盖在 camera 之上 */
+.frame {
+  position: absolute;
+  left: 90rpx;
+  top: 100rpx;
+  right: 90rpx;
+  bottom: 100rpx;
+  border: 2rpx dashed rgba(255, 255, 255, 0.45);
+  border-radius: 12rpx;
+}
+
+.frame-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -44rpx;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 24rpx;
+}
+
+.frame-corner {
+  position: absolute;
+  width: 40rpx;
+  height: 40rpx;
+  border-color: #38bdf8;
+  border-style: solid;
+  border-width: 0;
+}
+
+.frame-corner.tl { left: 90rpx; top: 100rpx; border-left-width: 6rpx; border-top-width: 6rpx; border-top-left-radius: 12rpx; }
+.frame-corner.tr { right: 90rpx; top: 100rpx; border-right-width: 6rpx; border-top-width: 6rpx; border-top-right-radius: 12rpx; }
+.frame-corner.bl { left: 90rpx; bottom: 100rpx; border-left-width: 6rpx; border-bottom-width: 6rpx; border-bottom-left-radius: 12rpx; }
+.frame-corner.br { right: 90rpx; bottom: 100rpx; border-right-width: 6rpx; border-bottom-width: 6rpx; border-bottom-right-radius: 12rpx; }
+
+/* ---------------- 状态提示 ---------------- */
+.status {
+  margin: 20rpx 24rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 27rpx;
+}
+
+.status-info {
+  background: #eff6ff;
+  color: #1e40af;
+  border-left: 6rpx solid #2563eb;
+}
+
+.status-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-left: 6rpx solid #dc2626;
+}
+
+/* ---------------- 主取证按钮 ---------------- */
+.capture-zone {
+  padding: 30rpx 24rpx 10rpx;
+}
+
+.capture-btn {
+  background: linear-gradient(145deg, #2563eb, #1d4ed8);
+  border-radius: 28rpx;
+  padding: 44rpx 0 40rpx;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 12rpx 32rpx rgba(37, 99, 235, 0.35);
+}
+
+.capture-btn-hover {
+  opacity: 0.86;
+  transform: scale(0.985);
+}
+
+/* 忙碌时视觉明确降级，避免用户重复点击 */
+.capture-btn.busy {
+  background: linear-gradient(145deg, #94a3b8, #64748b);
+  box-shadow: none;
+}
+
+.capture-icon {
+  font-size: 76rpx;
+  line-height: 1;
+  margin-bottom: 12rpx;
+}
+
+.capture-label {
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.capture-sub {
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-top: 8rpx;
+}
+
+/* ---------------- 相册 / 定位 卡片行 ---------------- */
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.switch-row:last-child {
+  border-bottom: none;
+}
+
+.switch-label {
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.arrow {
+  color: #cbd5e1;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+/* ---------------- 定位 ---------------- */
+.loc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.loc-text {
+  font-size: 29rpx;
+  color: #0f172a;
+  flex: 1;
+}
+
+.loc-retry {
+  color: #2563eb;
+  font-size: 27rpx;
+  padding: 6rpx 0 6rpx 24rpx;
+  flex-shrink: 0;
+}
+
+/* ---------------- 安全提示 ---------------- */
+.safety {
+  margin: 24rpx 24rpx 0;
+  padding: 22rpx 24rpx;
+  background: #fffbeb;
+  border-left: 6rpx solid #f59e0b;
+  border-radius: 12rpx;
+  font-size: 25rpx;
+  color: #92400e;
+  line-height: 1.7;
+}

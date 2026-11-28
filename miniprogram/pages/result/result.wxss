@@ -1,0 +1,178 @@
+.page {
+  padding-bottom: 60rpx;
+}
+
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-action {
+  color: #2563eb;
+  font-size: 27rpx;
+  font-weight: 500;
+}
+
+/* ---------------- 问题条目 ---------------- */
+.issue {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.issue:last-child {
+  border-bottom: none;
+}
+
+.issue-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+  gap: 16rpx;
+}
+
+.issue-name {
+  font-size: 31rpx;
+  font-weight: 600;
+  flex: 1;
+}
+
+.issue-conf {
+  font-size: 26rpx;
+  flex-shrink: 0;
+}
+
+/* ---------------- 现场照片 ----------------
+   框高固定 320rpx：横拍、竖拍、全景都一样高，页面不会因为照片比例而伸缩。
+   宽高写在框上（不是写在 image 上），配合 aspectFit 让图片缩进框内不裁切。 */
+.thumb {
+  margin-top: 20rpx;
+}
+
+.thumb-box {
+  width: 100%;
+  height: 320rpx;
+  border-radius: 12rpx;
+  background: #e2e8f0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb-img {
+  width: 100%;
+  height: 100%;
+}
+
+.thumb-ph {
+  font-size: 25rpx;
+  color: #94a3b8;
+}
+
+.thumb-hint {
+  text-align: center;
+  font-size: 24rpx;
+  color: #94a3b8;
+  margin-top: 8rpx;
+}
+
+/* ---------------- 处置依据 ---------------- */
+.basis {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.basis:last-child {
+  border-bottom: none;
+}
+
+.basis-head {
+  margin-bottom: 8rpx;
+}
+
+.basis-law {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ---------------- 上报文本 ---------------- */
+.editor {
+  width: 100%;
+  min-height: 300rpx;
+  padding: 24rpx;
+  background: #f8fafc;
+  border: 2rpx solid #cbd5e1;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  line-height: 1.8;
+  box-sizing: border-box;
+}
+
+.text-actions,
+.edit-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.half {
+  flex: 1;
+}
+
+/* ---------------- 受理反馈 ---------------- */
+.feedback-msg {
+  margin-top: 20rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.feedback-msg.accepted {
+  background: #f0fdf4;
+  border-left: 6rpx solid #16a34a;
+  color: #166534;
+}
+
+.feedback-msg.rejected {
+  background: #fef2f2;
+  border-left: 6rpx solid #dc2626;
+  color: #991b1b;
+}
+
+/* ---------------- 其它 ---------------- */
+.tags {
+  margin-bottom: 12rpx;
+}
+
+.mono {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 26rpx;
+}
+
+.uncertain {
+  font-size: 27rpx;
+  color: #92400e;
+  background: #fffbeb;
+  padding: 14rpx 18rpx;
+  border-radius: 10rpx;
+  margin-bottom: 10rpx;
+  line-height: 1.6;
+}
+
+.bottom-actions {
+  margin: 30rpx 24rpx 0;
+}
+
+.loading {
+  padding: 200rpx 0;
+  text-align: center;
+}
+
+.loading-text {
+  color: #94a3b8;
+  font-size: 28rpx;
+}

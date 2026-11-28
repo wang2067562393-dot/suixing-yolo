@@ -1,0 +1,118 @@
+/* 全局样式：深色取证界面 + 高对比度，兼顾户外强光下可读性 */
+
+page {
+  background: #f1f5f9;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 30rpx;
+  color: #0f172a;
+  line-height: 1.6;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 20rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(15, 23, 42, 0.06);
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 16rpx;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row .k {
+  color: #64748b;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.row .v {
+  text-align: right;
+  word-break: break-all;
+}
+
+.ok { color: #16a34a; font-weight: 600; }
+.bad { color: #dc2626; font-weight: 600; }
+.warn { color: #d97706; font-weight: 600; }
+.muted { color: #94a3b8; font-size: 26rpx; }
+
+.tag {
+  display: inline-block;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background: #eff6ff;
+  color: #1d4ed8;
+  margin: 4rpx 8rpx 4rpx 0;
+}
+
+.tag.green { background: #dcfce7; color: #166534; }
+.tag.red { background: #fee2e2; color: #991b1b; }
+
+.text-box {
+  background: #f8fafc;
+  border-left: 6rpx solid #2563eb;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 26rpx 0;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary.disabled,
+.btn-primary[disabled] {
+  background: #94a3b8;
+  color: #e2e8f0;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: #2563eb;
+  border: 2rpx solid #2563eb;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  padding: 22rpx 0;
+  text-align: center;
+}
+
+.notice {
+  background: #fef2f2;
+  border-left: 6rpx solid #dc2626;
+  color: #991b1b;
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  margin: 20rpx 24rpx;
+}
+
+.notice.info {
+  background: #eff6ff;
+  border-left-color: #2563eb;
+  color: #1e40af;
+}

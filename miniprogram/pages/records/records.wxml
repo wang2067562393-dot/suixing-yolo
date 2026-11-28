@@ -1,0 +1,68 @@
+<view class="page">
+
+  <!-- 统计概览 -->
+  <view class="stats" wx:if="{{stats}}">
+    <view class="stat">
+      <view class="stat-num">{{stats.total}}</view>
+      <view class="stat-label">累计上报</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num ok">{{stats.accepted}}</view>
+      <view class="stat-label">已受理</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{stats.avgLatency}}<text class="unit">ms</text></view>
+      <view class="stat-label">平均时延</view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="placeholder" wx:if="{{loading}}">加载中…</view>
+
+  <!-- 错误 -->
+  <view class="notice" wx:elif="{{error}}">
+    {{error}}
+    <view class="retry" bindtap="onTapRetry">重新加载</view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="placeholder" wx:elif="{{!items.length}}">
+    <view>还没有上报记录</view>
+    <view class="muted">去「一键上报」拍下第一张吧</view>
+  </view>
+
+  <!-- 列表 -->
+  <block wx:else>
+    <view
+      class="item"
+      wx:for="{{items}}"
+      wx:key="report_id"
+      data-id="{{item.report_id}}"
+      bindtap="onTapItem"
+    >
+      <image class="item-thumb" src="{{item.imageFullUrl}}" mode="aspectFill" />
+
+      <view class="item-body">
+        <view class="item-head">
+          <view class="item-issue">{{item.issue}}</view>
+          <view class="item-status {{item.statusClass}}">{{item.statusText}}</view>
+        </view>
+
+        <view class="item-meta">
+          <text>{{item.timeText}}</text>
+          <text wx:if="{{item.confidence}}">　置信度 {{item.confidencePercent}}%</text>
+          <text>　{{item.latency_ms}}ms</text>
+        </view>
+
+        <view class="item-loc">{{item.location}}</view>
+
+        <view class="item-tags">
+          <text class="tag {{item.element_complete ? 'green' : 'red'}}">
+            {{item.element_complete ? '要素齐全' : '要素有缺项'}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+</view>

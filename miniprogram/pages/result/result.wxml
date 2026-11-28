@@ -1,0 +1,209 @@
+<view class="page" wx:if="{{!loading && report}}">
+
+  <!-- 未识别到问题：直接说明，不给用户虚假希望 -->
+  <view class="notice" wx:if="{{!report.llm.is_issue}}">
+    未识别到可上报的市政设施/道路问题。如确有异常，请靠近拍摄、确保画面清晰后重试。
+  </view>
+
+  <!-- ---------------- 识别结果 ---------------- -->
+  <view class="card">
+    <view class="card-title">识别结果</view>
+
+    <view class="row">
+      <view class="k">是否识别到问题</view>
+      <view class="v {{report.llm.is_issue ? 'bad' : 'ok'}}">
+        {{report.llm.is_issue ? '识别到问题' : '未识别到'}}
+      </view>
+    </view>
+
+    <view class="row">
+      <view class="k">综合置信度</view>
+      <view class="v {{confidenceClass}}">{{confidencePercent}}%</view>
+    </view>
+
+    <block wx:for="{{issues}}" wx:key="id">
+      <view class="issue">
+        <view class="issue-head">
+          <view class="issue-name">
+            <text class="tag">{{item.id}}</text>{{item.name}}
+          </view>
+          <view class="issue-conf {{item.severityClass}}">
+            {{item.confidencePercent}}% · {{item.severityLabel}}
+          </view>
+        </view>
+        <view class="muted" wx:if="{{item.reason}}">{{item.reason}}</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- ---------------- 画面要素 ---------------- -->
+  <view class="card">
+    <view class="card-title">画面要素</view>
+    <view class="row">
+      <view class="k">设施类型</view>
+      <view class="v">{{evidenceView.facilityType}}</view>
+    </view>
+    <view class="row">
+      <view class="k">设施编号</view>
+      <view class="v {{evidenceView.facilityId ? '' : 'warn'}}">
+        {{evidenceView.facilityId || '未见编号'}}
+      </view>
+    </view>
+    <view class="row">
+      <view class="k">设施状态</view>
+      <view class="v {{evidenceView.facilityStatusClass}}">{{evidenceView.facilityStatus}}</view>
+    </view>
+    <view class="row">
+      <view class="k">场景</view>
+      <view class="v">{{evidenceView.scene}}</view>
+    </view>
+    <view class="row" wx:if="{{evidenceView.intersection}}">
+      <view class="k">定位路口</view>
+      <view class="v ok">{{evidenceView.intersection}}</view>
+    </view>
+    <view class="row">
+      <view class="k">画面路名</view>
+      <view class="v">{{evidenceView.locationHint}}</view>
+    </view>
+    <!-- 缩略框尺寸固定，图片按 aspectFit 缩进框内。
+         用 aspectFill 会裁掉画面边缘——现场照片裁掉的可能正是问题设施本身。 -->
+    <view class="thumb" wx:if="{{imageFullUrl}}" bindtap="onPreviewImage">
+      <view class="thumb-box">
+        <image class="thumb-img" src="{{imageFullUrl}}" mode="aspectFit" />
+      </view>
+      <view class="thumb-hint">点击查看原图</view>
+    </view>
+    <view class="thumb" wx:else>
+      <view class="thumb-box">
+        <view class="thumb-ph">未附带现场照片</view>
+      </view>
+      <view class="thumb-hint">—</view>
+    </view>
+  </view>
+
+  <!-- ---------------- 处置依据 ---------------- -->
+  <view class="card">
+    <view class="card-title">处置依据</view>
+    <block wx:if="{{basis.length}}">
+      <view class="basis" wx:for="{{basis}}" wx:key="clause">
+        <view class="basis-head">
+          <text class="tag">{{item.relation}}</text>
+          <text class="basis-law">{{item.source}}{{item.clause}}</text>
+        </view>
+        <view class="muted">{{item.text}}</view>
+      </view>
+    </block>
+    <view class="muted" wx:else>未匹配到知识库依据，已转人工复核。</view>
+  </view>
+
+  <!-- ---------------- 上报文本 ---------------- -->
+  <view class="card">
+    <view class="card-title">
+      上报文本
+      <text class="card-action" wx:if="{{!editing && !submitted}}" bindtap="onTapEdit">编辑</text>
+    </view>
+
+    <block wx:if="{{editing}}">
+      <textarea
+        class="editor"
+        value="{{editableText}}"
+        bindinput="onTextInput"
+        maxlength="1000"
+        auto-height
+        show-confirm-bar="{{false}}"
+      />
+      <view class="edit-actions">
+        <view class="btn-ghost half" bindtap="onCancelEdit">取消</view>
+        <view class="btn-primary half" bindtap="onSaveText">保存</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="text-box">{{report.report_text}}</view>
+      <view class="text-actions">
+        <view class="btn-ghost half" bindtap="onCopyText">复制文本</view>
+        <view
+          class="btn-primary half {{submitted || submitting ? 'disabled' : ''}}"
+          bindtap="onSubmit"
+        >
+          {{submitted ? '已提交' : (submitting ? '提交中…' : '提交至受理平台')}}
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- ---------------- 受理反馈 ---------------- -->
+  <view class="card" wx:if="{{feedback}}">
+    <view class="card-title">受理反馈</view>
+    <view class="row">
+      <view class="k">受理状态</view>
+      <view class="v {{feedback.status === '已退回' ? 'bad' : (feedback.status === '已受理' ? 'ok' : 'warn')}}">
+        {{feedback.status}}
+      </view>
+    </view>
+    <view class="row">
+      <view class="k">工单号</view>
+      <view class="v mono">{{feedback.order_no}}</view>
+    </view>
+    <view class="row">
+      <view class="k">受理方</view>
+      <view class="v">{{feedback.reviewer}}</view>
+    </view>
+    <view class="row" wx:if="{{feedback.reject_reason}}">
+      <view class="k">退回原因</view>
+      <view class="v bad">{{feedback.reject_reason}}</view>
+    </view>
+    <view class="feedback-msg {{feedback.status === '已退回' ? 'rejected' : 'accepted'}}">
+      {{feedback.message}}
+    </view>
+  </view>
+
+  <!-- ---------------- 要素校验与性能 ---------------- -->
+  <view class="card">
+    <view class="card-title">上报要素</view>
+    <view class="tags">
+      <text
+        wx:for="{{elementTags}}"
+        wx:key="label"
+        class="tag {{item.ok ? 'green' : 'red'}}"
+      >{{item.ok ? '✓' : '✗'}} {{item.label}}</text>
+    </view>
+    <view class="muted">完整率越高，被受理的概率越高。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">性能指标</view>
+    <view class="row">
+      <view class="k">端到端时延</view>
+      <view class="v {{latencyClass}}">{{report.latency_ms}} ms（目标 ≤5000）</view>
+    </view>
+    <view class="row" wx:for="{{latencyRows}}" wx:key="label">
+      <view class="k">└ {{item.label}}</view>
+      <view class="v muted">{{item.value}}</view>
+    </view>
+    <view class="row">
+      <view class="k">模型 / 模式</view>
+      <view class="v muted">{{report.model_name}} · {{report.mode}}</view>
+    </view>
+    <view class="row">
+      <view class="k">上报单号</view>
+      <view class="v mono">{{report.report_id}}</view>
+    </view>
+  </view>
+
+  <!-- ---------------- 不确定点 ---------------- -->
+  <view class="card" wx:if="{{uncertainty.length}}">
+    <view class="card-title">模型提示的不确定点</view>
+    <view class="uncertain" wx:for="{{uncertainty}}" wx:key="*this">· {{item}}</view>
+    <view class="muted">以上为 AI 自陈的局限，供人工复核参考。</view>
+  </view>
+
+  <view class="bottom-actions">
+    <view class="btn-ghost" bindtap="onBackHome">继续上报</view>
+  </view>
+
+</view>
+
+<view class="loading" wx:else>
+  <view class="loading-text">加载中…</view>
+</view>

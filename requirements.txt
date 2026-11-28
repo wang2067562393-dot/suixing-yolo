@@ -1,0 +1,11 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+openai>=1.54.0
+pydantic>=2.9.0
+pillow>=11.0.0
+python-dotenv>=1.0.1
+httpx>=0.27.0
+# 仅 tools/make_cert.py 用：生成手机定位演示所需的自签证书。
+# 不跑 --https 时用不到，但不装的话 tools/make_cert.py 会在导入时失败。
+cryptography>=42.0.0

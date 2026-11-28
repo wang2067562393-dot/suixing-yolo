@@ -1,0 +1,51 @@
+# 密钥：绝不能提交
+.env
+
+# 自签证书的私钥（tools/make_cert.py 生成，每台机器自己签）
+certs/
+
+# 运行期数据（含取证图片，涉及个人信息）
+data/uploads/
+data/reports.json
+data/reports.tmp
+data/reports.broken.json
+data/accepted_cases.json
+data/accepted_cases.tmp
+data/eval_reports.json
+data/ablation_reports.json
+
+# 测评产物
+reports/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 微信开发者工具
+miniprogram/project.private.config.json
+miniprogram/node_modules/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/
+
+# 大文件 / 可再生产物（不入库，按 README 重新下载或训练）
+# 公开真实数据集 ~1.5G（Zenodo 下载 + scripts/prepare_road_data.py 再生）
+data/real_road/
+# 程序合成示意图（tools/make_dataset.py 再生）
+data/dataset/
+data/*.zip
+# 训练产物
+runs/
+# 模型权重（scripts/train_road.py 训练再生）
+models/*.pt
+# 预训练权重（ultralytics 自动下载）
+yolov8n.pt
+*.cache

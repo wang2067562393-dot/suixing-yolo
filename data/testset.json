@@ -1,0 +1,441 @@
+{
+  "version": "2.0",
+  "synthetic": true,
+  "created": "2026-09-20T12:22:26",
+  "total": 48,
+  "items": [
+    {
+      "image": "data/dataset/test/C01_001.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C01",
+      "gt_issue_name": "路灯故障",
+      "gt_facility_id": "0731-0876",
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C01_002.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C01",
+      "gt_issue_name": "路灯故障",
+      "gt_facility_id": "0731-3091",
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C01_003.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C01",
+      "gt_issue_name": "路灯故障",
+      "gt_facility_id": "0731-1342",
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C01_004.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C01",
+      "gt_issue_name": "路灯故障",
+      "gt_facility_id": "0731-1187",
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C02_001.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C02",
+      "gt_issue_name": "井盖缺失、破损或移位",
+      "gt_facility_id": "污 1102",
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C02_002.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C02",
+      "gt_issue_name": "井盖缺失、破损或移位",
+      "gt_facility_id": "电 0731",
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C02_003.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C02",
+      "gt_issue_name": "井盖缺失、破损或移位",
+      "gt_facility_id": "通 0731",
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C02_004.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C02",
+      "gt_issue_name": "井盖缺失、破损或移位",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C03_001.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C03",
+      "gt_issue_name": "路面破损、坑洼",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C03_002.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C03",
+      "gt_issue_name": "路面破损、坑洼",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C03_003.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C03",
+      "gt_issue_name": "路面破损、坑洼",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C03_004.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C03",
+      "gt_issue_name": "路面破损、坑洼",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C04_001.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C04",
+      "gt_issue_name": "道路障碍物占道",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C04_002.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C04",
+      "gt_issue_name": "道路障碍物占道",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C04_003.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C04",
+      "gt_issue_name": "道路障碍物占道",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C04_004.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C04",
+      "gt_issue_name": "道路障碍物占道",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C05_001.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C05",
+      "gt_issue_name": "护栏、隔离设施损坏",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C05_002.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C05",
+      "gt_issue_name": "护栏、隔离设施损坏",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C05_003.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C05",
+      "gt_issue_name": "护栏、隔离设施损坏",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C05_004.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C05",
+      "gt_issue_name": "护栏、隔离设施损坏",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C06_001.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C06",
+      "gt_issue_name": "交通标牌损毁、缺失",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C06_002.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C06",
+      "gt_issue_name": "交通标牌损毁、缺失",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C06_003.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C06",
+      "gt_issue_name": "交通标牌损毁、缺失",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C06_004.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C06",
+      "gt_issue_name": "交通标牌损毁、缺失",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C07_001.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C07",
+      "gt_issue_name": "道路积水",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C07_002.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C07",
+      "gt_issue_name": "道路积水",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C07_003.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C07",
+      "gt_issue_name": "道路积水",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C07_004.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C07",
+      "gt_issue_name": "道路积水",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C08_001.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C08",
+      "gt_issue_name": "树木倒伏、绿化损坏",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C08_002.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C08",
+      "gt_issue_name": "树木倒伏、绿化损坏",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C08_003.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C08",
+      "gt_issue_name": "树木倒伏、绿化损坏",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C08_004.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C08",
+      "gt_issue_name": "树木倒伏、绿化损坏",
+      "gt_facility_id": null,
+      "night": false,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C09_001.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C09",
+      "gt_issue_name": "架空线缆脱落、垂落",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C09_002.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C09",
+      "gt_issue_name": "架空线缆脱落、垂落",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C09_003.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C09",
+      "gt_issue_name": "架空线缆脱落、垂落",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C09_004.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C09",
+      "gt_issue_name": "架空线缆脱落、垂落",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C10_001.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C10",
+      "gt_issue_name": "垃圾、杂物堆放",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C10_002.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C10",
+      "gt_issue_name": "垃圾、杂物堆放",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C10_003.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C10",
+      "gt_issue_name": "垃圾、杂物堆放",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/C10_004.jpg",
+      "gt_is_issue": true,
+      "gt_issue_id": "C10",
+      "gt_issue_name": "垃圾、杂物堆放",
+      "gt_facility_id": null,
+      "night": true,
+      "note": ""
+    },
+    {
+      "image": "data/dataset/test/NONE_001.jpg",
+      "gt_is_issue": false,
+      "gt_issue_id": "",
+      "gt_issue_name": "",
+      "gt_facility_id": null,
+      "night": false,
+      "note": "无问题场景（测误报）"
+    },
+    {
+      "image": "data/dataset/test/NONE_002.jpg",
+      "gt_is_issue": false,
+      "gt_issue_id": "",
+      "gt_issue_name": "",
+      "gt_facility_id": null,
+      "night": true,
+      "note": "无问题场景（测误报）"
+    },
+    {
+      "image": "data/dataset/test/NONE_003.jpg",
+      "gt_is_issue": false,
+      "gt_issue_id": "",
+      "gt_issue_name": "",
+      "gt_facility_id": null,
+      "night": true,
+      "note": "无问题场景（测误报）"
+    },
+    {
+      "image": "data/dataset/test/NONE_004.jpg",
+      "gt_is_issue": false,
+      "gt_issue_id": "",
+      "gt_issue_name": "",
+      "gt_facility_id": null,
+      "night": false,
+      "note": "无问题场景（测误报）"
+    },
+    {
+      "image": "data/dataset/test/NONE_005.jpg",
+      "gt_is_issue": false,
+      "gt_issue_id": "",
+      "gt_issue_name": "",
+      "gt_facility_id": null,
+      "night": false,
+      "note": "无问题场景（测误报）"
+    },
+    {
+      "image": "data/dataset/test/NONE_006.jpg",
+      "gt_is_issue": false,
+      "gt_issue_id": "",
+      "gt_issue_name": "",
+      "gt_facility_id": null,
+      "night": false,
+      "note": "无问题场景（测误报）"
+    },
+    {
+      "image": "data/dataset/test/NONE_007.jpg",
+      "gt_is_issue": false,
+      "gt_issue_id": "",
+      "gt_issue_name": "",
+      "gt_facility_id": null,
+      "night": false,
+      "note": "无问题场景（测误报）"
+    },
+    {
+      "image": "data/dataset/test/NONE_008.jpg",
+      "gt_is_issue": false,
+      "gt_issue_id": "",
+      "gt_issue_name": "",
+      "gt_facility_id": null,
+      "night": true,
+      "note": "无问题场景（测误报）"
+    }
+  ],
+  "_comment": "由 python -m tools.make_dataset 从 data/dataset/test/ 自动生成，标注与图片构图一一对应，可放心用于跑通 tools/eval.py 与 tools/ablation.py。**但图片是程序绘制的示意图，不是实拍照片**——在它上面得到的准确率会明显高于真实场景，不能作为真实性能对外宣称。正式测评请用实拍照片替换后重新标注。"
+}

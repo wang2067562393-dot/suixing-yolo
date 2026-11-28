@@ -1,0 +1,81 @@
+<view class="page">
+
+  <!-- 后端离线提示：先告诉用户为什么点了没反应 -->
+  <view class="notice" wx:if="{{!backendOnline}}">
+    未连接后端服务。请确认：① 后端已启动；② utils/config.js 中 BASE_URL
+    已改为电脑局域网 IP；③ 开发者工具已勾选「不校验合法域名」。
+  </view>
+
+  <view class="notice info" wx:elif="{{backendMode}}">
+    当前模式：{{backendMode}}
+  </view>
+
+  <!-- 相机取景区 -->
+  <view class="camera-wrap">
+    <camera
+      class="camera"
+      device-position="back"
+      flash="off"
+      bindinitdone="onCameraReady"
+      binderror="onCameraError"
+    >
+      <!-- 取景辅助框：帮用户把问题设施框进画面，提升取证有效性 -->
+      <cover-view class="frame">
+        <cover-view class="frame-hint">将问题设施置于框内</cover-view>
+      </cover-view>
+      <cover-view class="frame-corner tl"></cover-view>
+      <cover-view class="frame-corner tr"></cover-view>
+      <cover-view class="frame-corner bl"></cover-view>
+      <cover-view class="frame-corner br"></cover-view>
+    </camera>
+  </view>
+
+  <!-- 状态提示 -->
+  <view class="status {{statusType === 'error' ? 'status-error' : 'status-info'}}" wx:if="{{statusText}}">
+    {{statusText}}
+  </view>
+
+  <!-- 主上报按钮 -->
+  <view class="capture-zone">
+    <view
+      class="capture-btn {{busy ? 'busy' : ''}}"
+      bindtap="onTapCapture"
+      hover-class="capture-btn-hover"
+    >
+      <view class="capture-icon">{{busy ? '⏳' : '◎'}}</view>
+      <view class="capture-label">{{busy ? '识别中…' : '一键上报'}}</view>
+      <view class="capture-sub">拍照并识别市政设施 / 道路问题</view>
+    </view>
+  </view>
+
+  <!-- 相册兜底 -->
+  <view class="card">
+    <view class="switch-row" bindtap="onChooseFromAlbum">
+      <view>
+        <view class="switch-label">从相册选择</view>
+        <view class="muted">相机不可用时的兜底方式</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 定位 -->
+  <view class="card">
+    <view class="card-title">上报地点</view>
+    <view class="loc-row">
+      <view class="loc-text">{{locationText}}</view>
+      <view class="loc-retry" bindtap="onTapRefreshLocation">重新定位</view>
+    </view>
+    <view class="muted" wx:if="{{location}}">
+      经度 {{location.longitude}}　纬度 {{location.latitude}}
+    </view>
+    <view class="muted">地点将自动写入上报文本，无需手动填写</view>
+  </view>
+
+  <!-- 使用提示 -->
+  <view class="safety">
+    💡 请确保画面清晰、问题设施完整入镜，并在安全的前提下拍摄。
+    支持路灯、井盖、路面坑洼、道路障碍、护栏标牌等市政设施与道路问题。
+  </view>
+
+</view>
